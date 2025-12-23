@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const whatsappNumber = "+447379800990" // Updated WhatsApp number
+  const whatsappNumber = "+447733850564" // Updated WhatsApp number
   const whatsappMessage = "Hello Quest & Horizon! I have a question about your care packages."
   const whatsappURL = `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`
 

@@ -56,7 +56,7 @@ export default function ContactPage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative h-48 md:h-64 lg:h-96 w-full mt-16 md:mt-20">
+      <section className="relative h-48 md:h-64 lg:h-96 w-full">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -84,29 +84,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
-          {/* Contact Info Cards - CHANGE: Updated to brand colors */}
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 p-4 sm:p-6 bg-[#226D68] text-white rounded-lg">
-            <Phone className="w-6 h-6 sm:w-8 sm:h-8 mb-2 sm:mb-3 text-[#F0BE86]" />
-            <h3 className="text-base sm:text-lg font-bold mb-2">Phone</h3>
-            <p className="text-sm sm:text-base text-white/90">+44 7733 850564</p>
-            <p className="text-xs sm:text-sm text-white/80">Available 24/7</p>
-          </div>
-
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 p-4 sm:p-6 bg-[#226D68] text-white rounded-lg">
-            <Mail className="w-6 h-6 sm:w-8 sm:h-8 mb-2 sm:mb-3 text-[#F0BE86]" />
-            <h3 className="text-base sm:text-lg font-bold mb-2">Email</h3>
-            <p className="text-sm sm:text-base text-white/90">info@questhorizon.com</p>
-            <p className="text-xs sm:text-sm text-white/80">Response within 24 hours</p>
-          </div>
-
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200 p-4 sm:p-6 bg-[#226D68] text-white rounded-lg">
-            <MapPin className="w-6 h-6 sm:w-8 sm:h-8 mb-2 sm:mb-3 text-[#F0BE86]" />
-            <h3 className="text-base sm:text-lg font-bold mb-2">Location</h3>
-            <p className="text-sm sm:text-base text-white/90">UK, Morocco</p>
-            <p className="text-xs sm:text-sm text-white/80">North Africa</p>
-          </div>
-        </div>
+        
 
         {/* Contact Form */}
         <div className="bg-[#226D68] p-4 sm:p-6 md:p-12 rounded-lg animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">

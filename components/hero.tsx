@@ -31,7 +31,7 @@ export default function Hero() {
             }`}
             style={{ fontFamily: "cursive" }}
           >
-            Supported Holidays in Marrakech
+            Supported Holidays 
           </h1>
           <p
             className={`text-sm sm:text-base md:text-lg lg:text-xl text-white/95 max-w-2xl mb-6 sm:mb-8 text-balance transition-all duration-1000 delay-200 ${

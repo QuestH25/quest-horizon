@@ -31,7 +31,7 @@ export default function AccommodationPage() {
       <Header />
 
       {/* Hero Section - CHANGE: Updated background image */}
-      <section className="relative h-48 md:h-64 lg:h-96 w-full mt-16 md:mt-20">
+      <section className="relative h-48 md:h-64 lg:h-96 w-full">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
