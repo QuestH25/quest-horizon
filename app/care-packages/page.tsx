@@ -27,7 +27,7 @@ const packages = [
     highlight: true,
     features: [
       "Luxury accommodation",
-      "24/7 medical support",
+      "24/7 care support",
       "Wellness programs",
       "Premium meals (5)",
       "Private transportation",
@@ -42,10 +42,10 @@ const packages = [
     highlight: false,
     features: [
       "5-star accommodation",
-      "Specialist doctors",
+      "Specialist professionals",
       "VIP experiences",
-      "Michelin meals",
-      "Private jet transfer",
+      "Gourmet meals",
+      "Private transport",
       "Personal assistant",
       "Full insurance",
     ],
@@ -84,18 +84,19 @@ export default function CarePackagesPage() {
           Choose Your Perfect Package
         </h2>
 
+        {/* CHANGE: Added pricing disclaimer as requested */}
         <div className="mb-8 sm:mb-12 p-4 sm:p-6 bg-[#F0BE86]/10 rounded-lg border-l-4 border-[#F0BE86] animate-in fade-in slide-in-from-left-4 duration-700">
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 text-[#226D68] flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-2">
-                <strong className="text-[#226D68]">All packages are tailor-made and indicative only.</strong> Final
-                pricing and services are customized based on your specific care needs, accommodation preferences, and
-                duration of stay.
+                <strong className="text-[#226D68]">All prices are indicative only.</strong> Final pricing is confirmed
+                after assessment and hotel availability. Pricing depends on accommodation level, care support, duration,
+                and season.
               </p>
               <p className="text-gray-600 text-xs sm:text-sm">
-                Each package is linked to appropriate accommodation levels and care support to ensure your complete
-                comfort and safety.
+                Each package is tailor-made based on your specific care needs, accommodation preferences, and travel
+                requirements. Contact us for a personalised quote.
               </p>
             </div>
           </div>

@@ -11,7 +11,8 @@ import { CheckCircle, Circle } from "lucide-react"
 export default function CareNeedsPage() {
   const searchParams = useSearchParams()
   const packageId = searchParams.get("package") || "standard"
-  const selectedDate = searchParams.get("date") || ""
+  const startDate = searchParams.get("startDate") || ""
+  const endDate = searchParams.get("endDate") || ""
 
   const [formData, setFormData] = useState({
     careNeeds: "",
@@ -33,7 +34,8 @@ export default function CareNeedsPage() {
     // Navigate to payment flow
     const params = new URLSearchParams({
       package: packageId,
-      date: selectedDate,
+      startDate: startDate,
+      endDate: endDate,
       step: "2",
     })
     window.location.href = `/payment-flow?${params.toString()}`

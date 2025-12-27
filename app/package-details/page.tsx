@@ -14,9 +14,9 @@ const packageData: Record<string, any> = {
     price: 1500,
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop",
     overview:
-      "A comprehensive package designed for clients seeking enhanced medical support and personalised experiences during their stay in Marrakech.",
+      "A comprehensive package designed for clients seeking enhanced support and personalised experiences during their stay.",
     highlights: [
-      " 24/7 medical support with qualified professionals",
+      "Professional care support with qualified practitioners",
       "Personal wellness consultations",
       "Customized activity schedules",
       "Daily therapeutic sessions",
@@ -26,7 +26,7 @@ const packageData: Record<string, any> = {
       "Luxury accommodation (5 nights)",
       "Daily meals (breakfast, lunch, dinner)",
       "Airport transfers",
-      "24/7 medical support",
+      "Professional care support",
       "Wellness activities",
       "Travel insurance",
     ],
@@ -61,11 +61,11 @@ const packageData: Record<string, any> = {
     price: 3500,
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=600&fit=crop",
     overview:
-      "Our premium package offers exclusive VIP treatment with top-tier medical professionals and bespoke experiences.",
+      "Our premium package offers exclusive VIP treatment with experienced care professionals and bespoke experiences.",
     highlights: [
-      "Specialist doctors on-call 24/7",
+      "Professional care coordinators available 24/7",
       "Private suite accommodation",
-      "Michelin-star dining options",
+      "Fine dining options",
       "Personal concierge service",
       "Exclusive activities & experiences",
     ],
@@ -73,7 +73,7 @@ const packageData: Record<string, any> = {
       "VIP suite accommodation (7 nights)",
       "Premium meals (breakfast, lunch, dinner + snacks)",
       "Private transportation",
-      "Specialist medical consultations",
+      "Professional care coordination",
       "Concierge service",
       "Full travel insurance",
       "Wellness programs",
@@ -83,7 +83,7 @@ const packageData: Record<string, any> = {
       {
         day: 2,
         title: "Consultation & Relaxation",
-        description: "Medical consultation with specialist, spa day, dinner at top restaurant",
+        description: "Care coordination consultation, spa day, dinner at premium restaurant",
       },
       {
         day: 3,
@@ -118,19 +118,19 @@ const packageData: Record<string, any> = {
     price: 5500,
     image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&h=600&fit=crop",
     overview:
-      "The ultimate luxury experience - our deluxe package provides royal treatment with exclusive amenities and personalized care.",
+      "The ultimate luxury experience - our deluxe package provides royal treatment with exclusive amenities and personalised care.",
     highlights: [
       "Royal palace-style accommodation",
-      "Private medical team",
-      "Michelin-star private chef",
+      "Dedicated care coordination team",
+      "Premium private chef services",
       "Bespoke itineraries",
       "Unlimited VIP services",
     ],
     included: [
       "Royal suite accommodation (10 nights)",
       "Private chef & meals prepared daily",
-      "Private jet-style transportation",
-      "Dedicated medical team",
+      "Private transportation",
+      "Dedicated care coordination team",
       "Personal assistant 24/7",
       "Full luxury travel insurance",
       "Unlimited experiences & activities",
@@ -143,8 +143,8 @@ const packageData: Record<string, any> = {
       },
       {
         day: 2,
-        title: "Executive Health Assessment",
-        description: "Comprehensive health check with top medical team, bespoke wellness plan",
+        title: "Executive Care Assessment",
+        description: "Comprehensive care needs discussion with coordination team, bespoke wellness plan",
       },
       {
         day: 3,
@@ -183,10 +183,13 @@ export default function PackageDetailsPage() {
   const packageId = searchParams.get("package") || "standard"
   const pkg = packageData[packageId] || packageData.standard
 
-  const [selectedDate, setSelectedDate] = useState<string>("")
+  const [startDate, setStartDate] = useState<string>("")
+  const [endDate, setEndDate] = useState<string>("")
   const [currentMonth, setCurrentMonth] = useState(new Date())
 
-  // Generate available dates (next 3 months)
+  const today = new Date()
+  const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`
+
   const getDaysInMonth = (date: Date) => {
     return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
   }
@@ -201,6 +204,33 @@ export default function PackageDetailsPage() {
 
   const handleNextMonth = () => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))
+  }
+
+  const isDateInRange = (dateStr: string): boolean => {
+    if (!startDate || !endDate) return false
+    return dateStr >= startDate && dateStr <= endDate
+  }
+
+  const handleDateClick = (dateStr: string) => {
+    if (!startDate) {
+      // First date selected = start date
+      setStartDate(dateStr)
+      setEndDate("")
+    } else if (!endDate) {
+      // Second date selected
+      if (dateStr < startDate) {
+        // If second date is before first, swap them
+        setEndDate(startDate)
+        setStartDate(dateStr)
+      } else {
+        // Normal case: second date is after first
+        setEndDate(dateStr)
+      }
+    } else {
+      // Range already complete, clicking a new date resets to start
+      setStartDate(dateStr)
+      setEndDate("")
+    }
   }
 
   const days = []
@@ -276,7 +306,7 @@ export default function PackageDetailsPage() {
           </div>
         </div>
 
-        {/* Availability Calendar */}
+        {/* Availability Calendar - CHANGE: Updated for date range selection */}
         <div className="mb-8 sm:mb-12 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#0B2B3E] mb-6 sm:mb-8">Availability Calendar</h2>
 
@@ -303,41 +333,85 @@ export default function PackageDetailsPage() {
 
             {/* Calendar Days */}
             <div className="grid grid-cols-7 gap-2">
-              {days.map((day, idx) => (
-                <button
-                  key={idx}
-                  onClick={() =>
-                    day &&
-                    setSelectedDate(
-                      `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
-                    )
-                  }
-                  className={`aspect-square rounded-lg text-sm font-semibold transition-all ${
-                    !day
-                      ? "bg-transparent"
-                      : selectedDate ===
-                          `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-                        ? "bg-[#00A8A8] text-white hover:bg-[#008888]"
-                        : "bg-[#F3F4F6] text-[#0B2B3E] hover:bg-[#E5E7EB]"
-                  }`}
-                  disabled={!day}
-                >
-                  {day}
-                </button>
-              ))}
+              {days.map((day, idx) => {
+                const dateString = day
+                  ? `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+                  : ""
+
+                const isStart = dateString === startDate
+                const isEnd = dateString === endDate
+                const isInRange = isDateInRange(dateString)
+
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => dateString && handleDateClick(dateString)}
+                    className={`aspect-square rounded-lg text-sm font-semibold transition-all ${
+                      !day
+                        ? "bg-transparent"
+                        : isStart
+                          ? "bg-[#00A8A8] text-white hover:bg-[#008888] ring-2 ring-[#00A8A8]"
+                          : isEnd
+                            ? "bg-[#E8956F] text-white hover:bg-[#D87E5C] ring-2 ring-[#E8956F]"
+                            : isInRange
+                              ? "bg-[#F0BE86] text-gray-900 hover:bg-[#e5b079]"
+                              : dateString === todayString
+                                ? "bg-[#F3F4F6] text-[#0B2B3E] hover:bg-[#E5E7EB] ring-2 ring-[#F0BE86]"
+                                : "bg-[#F3F4F6] text-[#0B2B3E] hover:bg-[#E5E7EB]"
+                    }`}
+                    disabled={!day}
+                  >
+                    {day}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Legend */}
+            <div className="mt-6 pt-6 border-t border-[#E5E7EB]">
+              <p className="text-sm text-[#6B7280] mb-3 font-semibold">Date Range Selection:</p>
+              <div className="flex flex-wrap gap-4 text-xs sm:text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-[#00A8A8] rounded"></div>
+                  <span className="text-[#6B7280]">Start Date</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-[#E8956F] rounded"></div>
+                  <span className="text-[#6B7280]">End Date</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-[#F0BE86] rounded"></div>
+                  <span className="text-[#6B7280]">Selected Range</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          {selectedDate && (
+          {startDate && endDate && (
             <div className="mt-6 p-4 sm:p-6 bg-[#F0FFF4] border-2 border-[#00A8A8] rounded-lg">
               <p className="text-[#0B2B3E] font-semibold mb-4">
-                Selected Date: <span className="text-[#00A8A8]">{new Date(selectedDate).toLocaleDateString()}</span>
+                Selected Date Range: <span className="text-[#00A8A8]">{new Date(startDate).toLocaleDateString()}</span>{" "}
+                to <span className="text-[#E8956F]">{new Date(endDate).toLocaleDateString()}</span>
               </p>
-              <Link href={`/care-needs?package=${packageId}&date=${selectedDate}`}>
+              <p className="text-[#6B7280] text-sm mb-4">
+                Duration:{" "}
+                {Math.ceil((new Date(endDate).getTime() - new Date(startDate).getTime()) / (1000 * 60 * 60 * 24)) + 1}{" "}
+                days
+              </p>
+              <Link href={`/care-needs?package=${packageId}&startDate=${startDate}&endDate=${endDate}`}>
                 <button className="w-full py-3 bg-[#E8956F] text-white font-semibold rounded-lg hover:bg-[#D87E5C] transition-all hover:scale-105">
                   Proceed to Booking
                 </button>
               </Link>
+            </div>
+          )}
+
+          {startDate && !endDate && (
+            <div className="mt-6 p-4 sm:p-6 bg-[#FFF5F0] border-2 border-[#E8956F] rounded-lg">
+              <p className="text-[#0B2B3E] font-semibold">
+                Start Date Selected: <span className="text-[#00A8A8]">{new Date(startDate).toLocaleDateString()}</span>
+              </p>
+              <p className="text-[#6B7280] text-sm mt-2">Please select an end date to complete your booking</p>
             </div>
           )}
         </div>

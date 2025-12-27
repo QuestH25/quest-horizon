@@ -20,23 +20,23 @@ export default function AccommodationPage() {
   const [activeImage, setActiveImage] = useState(0)
 
   const roomImages = [
-    "https://images2.bovpg.net/fw/media/1/7/8/7/6/787699.jpg",
-    "https://content.r9cdn.net/rimg/himg/a9/52/ec/expedia_group-161169-247389724-933485.jpg?width=500&height=350&xhint=480&yhint=333&crop=true",
-    "https://www.magichotelsandresorts.com/assets/images/jpg/aquamirage/photosg-gal44.jpg",
-    "https://admin.lfen.ma/img/hotels/2023_01_19_14_51_051.jpg",
+    "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&h=600&fit=crop",
+    "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&h=600&fit=crop",
+    "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&h=600&fit=crop",
+    "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&h=600&fit=crop",
   ]
 
   return (
     <main className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero Section - CHANGE: Updated background image */}
+      {/* Hero Section */}
       <section className="relative h-48 md:h-64 lg:h-96 w-full">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              'url("https://cf.bstatic.com/xdata/images/hotel/max1024x768/451598858.jpg?k=ba8fb783a0bf337ef63bbf4ffeb52db42614ccf62f3a2fba44012178fb5cdfc7&o=&hp=1")',
+              'url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&h=500&fit=crop")',
           }}
         >
           <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
@@ -51,7 +51,7 @@ export default function AccommodationPage() {
 
       {/* Content Section */}
       <section className="max-w-6xl mx-auto px-3 sm:px-4 md:px-8 py-12 sm:py-16 md:py-24">
-        {/* Room Showcase - CHANGE: Added real hotel room pictures */}
+        {/* Room Showcase */}
         <div className="mb-12 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="relative h-48 sm:h-64 md:h-96 rounded-lg overflow-hidden mb-3 sm:mb-4 shadow-lg">
             <img
@@ -75,7 +75,7 @@ export default function AccommodationPage() {
           </div>
         </div>
 
-        {/* Description - CHANGE: Updated content with requirements */}
+        {/* Description - CHANGE: Added disclaimer about images and hotel availability */}
         <div className="mb-12 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#226D68] mb-3 sm:mb-4">
             Premium Accommodation Experience
@@ -83,15 +83,15 @@ export default function AccommodationPage() {
           <p className="text-gray-600 leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
             We work with carefully selected 4-star and 5-star hotels, including All-Inclusive options, to ensure your
             comfort and wellbeing throughout your stay. Our luxury accommodations feature premium furnishings, modern
-            healthcare amenities, and stunning views of the Moroccan landscape.
+            amenities, and stunning views of the Moroccan landscape.
           </p>
           <p className="text-gray-600 leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
             Each room is designed with your comfort in mind, providing 24/7 room service and personalized assistance.
             All accommodation arrangements depend on availability and are tailored to meet your specific care needs.
           </p>
-          <p className="text-[#226D68] font-semibold text-xs sm:text-sm italic">
-            Note: Specific hotel names and room types are confirmed upon booking based on availability and individual
-            care requirements.
+          <p className="text-[#226D68] font-semibold text-xs sm:text-sm italic bg-[#F0BE86]/10 p-3 sm:p-4 rounded-lg border-l-4 border-[#F0BE86]">
+            Images are for illustrative purposes only. Specific hotels and room types are confirmed upon booking based
+            on availability and individual care requirements.
           </p>
         </div>
 

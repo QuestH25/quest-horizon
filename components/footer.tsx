@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="bg-white border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
-          {/* Brand - CHANGE: Updated to QUEST & HORIZON with brand colors */}
+          {/* Brand */}
           <div
             className={`transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -30,7 +30,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Company - CHANGE: Updated links to work properly */}
+          {/* Company */}
           <div
             className={`transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -73,7 +73,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Support - CHANGE: Updated links including Terms and Privacy PDFs */}
+          {/* Support - CHANGE: Fixed PDF download links */}
           <div
             className={`transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -83,22 +83,18 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-600">
               <li>
                 <a
-                  href="/public/terms-and-conditions.pdf"
+                  href="/terms-and-conditions.pdf"
                   download="Quest-Horizon-Terms-and-Conditions.pdf"
-                  target="_blank"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
-                  rel="noreferrer"
                 >
                   Terms & Conditions
                 </a>
               </li>
               <li>
                 <a
-                  href="/public/privacy-policy.pdf"
+                  href="/privacy-policy.pdf"
                   download="Quest-Horizon-Privacy-Policy.pdf"
-                  target="_blank"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
-                  rel="noreferrer"
                 >
                   Privacy Policy
                 </a>
@@ -135,13 +131,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
+        {/* Divider - CHANGE: Added company registration number */}
         <div className="border-t border-gray-200 pt-6 sm:pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left order-2 md:order-1">
               <p className="text-xs sm:text-sm text-gray-600">
                 Copyright © 2025. All Rights Reserved. Quest & Horizon.
               </p>
+              <p className="text-xs text-gray-500 mt-1">QUEST & HORIZON LTD | Company number 16901900</p>
               <p className="text-xs text-gray-500 mt-1">
                 Coded by{" "}
                 <a

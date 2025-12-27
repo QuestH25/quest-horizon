@@ -28,65 +28,73 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Who We Are Section */}
+      {/* Who We Are Section - CHANGE: Updated with accurate company information */}
       <section className="max-w-6xl mx-auto px-3 sm:px-4 md:px-8 py-12 sm:py-16 md:py-24">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#226D68] mb-6 sm:mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
           Who We Are
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
             <p className="text-[#6B7280] leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
-              Quest Horizon is a leading medical and wellness tourism provider specializing in specialized care
-              experiences in Morocco. With over 15 years of expertise, we combine world-class healthcare with authentic
-              cultural experiences.
+              Quest & Horizon is a UK-based care and supported travel coordination service, specialising in tailor-made
+              supported holidays. We work closely with carefully selected accommodation partners and licensed care
+              professionals to provide safe, comfortable, and meaningful experiences for individuals who require
+              additional support while travelling.
             </p>
             <p className="text-[#6B7280] leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
-              Our mission is to provide personalized, compassionate care that transforms lives while allowing clients to
-              experience the beauty and tranquility of Morocco.
+              Our service is designed for elderly travellers, individuals with disabilities, people recovering from
+              illness, and anyone who values peace of mind, dignity, and personalised care during their stay.
             </p>
             <div className="space-y-2">
-              <p className="font-semibold text-[#0B2B3E] text-sm sm:text-base">Our Goal:</p>
+              <p className="font-semibold text-[#0B2B3E] text-sm sm:text-base">Our Mission:</p>
               <p className="text-[#6B7280] text-sm sm:text-base">
-                Offer meaningful, stress-free holidays where wellbeing and discovery go hand in hand.
+                To make international travel accessible, safe, and enriching for clients who need support — without
+                compromising comfort, independence, or quality of life.
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 animate-in fade-in slide-in-from-right duration-700 delay-200">
-            {[1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="h-28 sm:h-40 rounded-lg overflow-hidden">
-                <img
-                  src={`https://images.unsplash.com/photo-1494790108${idx}?w=400&h=400&fit=crop`}
-                  alt={`Team ${idx}`}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-            ))}
+          <div className="animate-in fade-in slide-in-from-right duration-700 delay-200">
+            <p className="text-[#6B7280] leading-relaxed mb-4 text-sm sm:text-base">
+              We coordinate supported stays that may include carefully selected accommodation options, personalised care
+              and daily assistance, wellness and recovery-focused support, local experiences adapted to individual
+              abilities, and ongoing coordination before, during, and after the stay.
+            </p>
+            <p className="text-[#6B7280] leading-relaxed mb-4 text-sm sm:text-base">
+              All services are tailor-made, based on individual needs, preferences, and availability. We believe that
+              everyone deserves the opportunity to travel with confidence, supported by professionals who understand
+              both care needs and cultural sensitivity.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Care & Safety Section */}
+      {/* Our Approach Section */}
       <section className="bg-[#F0FFF4] py-12 sm:py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-8">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#226D68] mb-8 sm:mb-12 text-center">
-            Care & Safety
+            Our Approach
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {[
               {
                 icon: Heart,
-                title: "Patient-Centered",
-                desc: "Your wellbeing is our priority at every step",
+                title: "Client-Centred",
+                desc: "Every plan is built around your physical, emotional, and personal needs",
               },
               {
                 icon: Shield,
-                title: "Full Protection",
-                desc: "Comprehensive insurance and 24/7 medical oversight",
+                title: "Safety-First",
+                desc: "We prioritise risk awareness, continuity of care, and clear communication",
               },
               {
                 icon: Users,
-                title: "Expert Team",
-                desc: "Certified professionals with years of experience",
+                title: "Professional",
+                desc: "We collaborate with experienced, licensed care providers and trusted partners",
+              },
+              {
+                icon: Shield,
+                title: "Transparent",
+                desc: "No fixed packages — every stay is discussed, adapted, and confirmed individually",
               },
             ].map((item, idx) => {
               const Icon = item.icon
@@ -106,36 +114,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* What Makes Us Different */}
+      {/* Our Commitment Section */}
       <section className="max-w-6xl mx-auto px-3 sm:px-4 md:px-8 py-12 sm:py-16 md:py-24">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#226D68] mb-8 sm:mb-12 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-          What Makes Us Different
+          Our Commitment
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {[
-            {
-              title: "Personalized Planning",
-              desc: "Every itinerary is customized to your specific needs and preferences.",
-            },
-            {
-              title: "Medical Excellence",
-              desc: "Access to top-tier Moroccan and international medical professionals.",
-            },
-            {
-              title: "Cultural Immersion",
-              desc: "Authentic experiences guided by locals who understand the destination.",
-            },
-            { title: "Complete Support", desc: "From booking to return, we handle all logistics and details." },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="animate-in fade-in slide-in-from-bottom-4 duration-700 pb-4 sm:pb-6 border-b-2 border-[#E5E7EB]"
-              style={{ animationDelay: `${idx * 100}ms` }}
-            >
-              <h3 className="font-bold text-[#226D68] text-base sm:text-lg mb-2">{item.title}</h3>
-              <p className="text-[#6B7280] leading-relaxed text-xs sm:text-sm">{item.desc}</p>
-            </div>
-          ))}
+        <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+          <p className="text-[#6B7280] leading-relaxed text-sm sm:text-base mb-6">
+            Quest & Horizon does not operate as a medical provider or travel agency. We act as a care coordination and
+            supported travel service, ensuring that all arrangements are handled responsibly and ethically through
+            approved third-party professionals.
+          </p>
+          <p className="text-[#6B7280] leading-relaxed text-sm sm:text-base font-semibold italic">
+            "At Quest & Horizon, we believe that everyone deserves the opportunity to experience the beauty of Morocco,
+            regardless of their support needs. By bridging the gap between premium travel and professional care, we
+            ensure every journey is safe, dignified, and deeply enriching. Our dual-team approach—combining UK standards
+            with Moroccan hospitality—is what sets us apart."
+          </p>
         </div>
       </section>
 

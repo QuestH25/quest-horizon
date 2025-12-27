@@ -152,7 +152,8 @@ function PaymentForm({ depositPrice, formData, onSuccess, onBack, isSubmitting, 
 export default function PaymentFlowPage() {
   const searchParams = useSearchParams()
   const packageId = searchParams.get("package") || "standard"
-  const selectedDate = searchParams.get("date") || ""
+  const startDate = searchParams.get("startDate") || ""
+  const endDate = searchParams.get("endDate") || ""
   const [currentStep, setCurrentStep] = useState(0)
   const [showConfirmation, setShowConfirmation] = useState(true)
   const [careNeeds, setCareNeeds] = useState<any>(null)
@@ -211,7 +212,8 @@ export default function PaymentFlowPage() {
         clientPhone: formData.phone,
         packageName: packageInfo.name,
         packageId,
-        bookingDate: selectedDate,
+        bookingDate: startDate,
+        endDate: endDate,
         totalAmount: totalPrice,
         depositAmount: depositPrice,
         paymentIntentId, // Added Stripe payment ID
@@ -243,7 +245,8 @@ export default function PaymentFlowPage() {
           packageName: packageInfo.name,
           depositAmount: depositPrice,
           totalAmount: totalPrice,
-          bookingDate: new Date(selectedDate).toLocaleDateString(),
+          bookingDate: new Date(startDate).toLocaleDateString(),
+          endDate: new Date(endDate).toLocaleDateString(),
           referenceNumber,
           careNeeds: careNeeds?.careNeeds || "",
           medicalInfo: careNeeds?.medicalInfo || "",
@@ -284,8 +287,21 @@ export default function PaymentFlowPage() {
               <CheckCircle className="w-12 h-12 sm:w-16 sm:h-16 text-[#00A8A8] mx-auto mb-4 sm:mb-6" />
               <h2 className="text-xl sm:text-2xl font-bold text-[#0B2B3E] text-center mb-3 sm:mb-4">Ready to Book?</h2>
               <p className="text-[#6B7280] text-center mb-4 sm:mb-6 text-sm sm:text-base">
-                You're about to book the {packageInfo.name} for {new Date(selectedDate).toLocaleDateString()}. Only 30%
-                (£{depositPrice}) is due now, the remaining 70% (£{remainingBalance}) will be due after our
+                You're about to book the {packageInfo.name} from{" "}
+                {new Date(startDate + "T00:00:00").toLocaleDateString("en-US", {
+                  weekday: "short",
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}{" "}
+                to{" "}
+                {new Date(endDate + "T00:00:00").toLocaleDateString("en-US", {
+                  weekday: "short",
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
+                . Only 30% (£{depositPrice}) is due now, the remaining 70% (£{remainingBalance}) will be due after our
                 confirmation.
               </p>
               <button
@@ -422,8 +438,61 @@ export default function PaymentFlowPage() {
                   </div>
                   <div className="flex justify-between text-sm sm:text-base">
                     <span className="text-[#6B7280]">Start Date:</span>
-                    <span className="font-semibold text-[#0B2B3E]">{new Date(selectedDate).toLocaleDateString()}</span>
+                    <span className="font-semibold text-[#0B2B3E]">
+                      {startDate
+                        ? (() => {
+                            try {
+                              const date = new Date(startDate + "T00:00:00")
+                              return date.toLocaleDateString("en-US", {
+                                weekday: "short",
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric",
+                              })
+                            } catch (e) {
+                              return startDate
+                            }
+                          })()
+                        : "Not selected"}
+                    </span>
                   </div>
+                  <div className="flex justify-between text-sm sm:text-base">
+                    <span className="text-[#6B7280]">End Date:</span>
+                    <span className="font-semibold text-[#0B2B3E]">
+                      {endDate
+                        ? (() => {
+                            try {
+                              const date = new Date(endDate + "T00:00:00")
+                              return date.toLocaleDateString("en-US", {
+                                weekday: "short",
+                                year: "numeric",
+                                month: "short",
+                                day: "numeric",
+                              })
+                            } catch (e) {
+                              return endDate
+                            }
+                          })()
+                        : "Not selected"}
+                    </span>
+                  </div>
+                  {startDate && endDate && (
+                    <div className="flex justify-between text-sm sm:text-base">
+                      <span className="text-[#6B7280]">Duration:</span>
+                      <span className="font-semibold text-[#0B2B3E]">
+                        {(() => {
+                          try {
+                            const start = new Date(startDate + "T00:00:00")
+                            const end = new Date(endDate + "T00:00:00")
+                            const nights = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24))
+                            return `${nights} nights`
+                          } catch (e) {
+                            return "Unable to calculate"
+                          }
+                        })()}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-sm sm:text-base">
                     <span className="text-[#6B7280]">Guest:</span>
                     <span className="font-semibold text-[#0B2B3E]">
