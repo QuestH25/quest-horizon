@@ -3,29 +3,15 @@
 import { useState } from "react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import {
-  Heart,
-  Pill,
-  ActivitySquare,
-  Brain,
-  Utensils,
-  Stethoscope,
-  Dumbbell,
-  Smile,
-  User,
-  ChevronRight,
-} from "lucide-react"
+import { Heart, Pill, ActivitySquare, Brain, Stethoscope, User, ChevronRight, Shield, Briefcase } from "lucide-react"
 
 const services = [
-  { icon: Heart, title: "Cardiac Care", desc: "Specialized heart health monitoring" },
-  { icon: Pill, title: "Medication Mgmt", desc: "Professional prescription management" },
-  { icon: ActivitySquare, title: "Physical Therapy", desc: "Rehabilitation and mobility support" },
-  { icon: Brain, title: "Mental Wellness", desc: "Psychological support services" },
-  { icon: Utensils, title: "Nutrition Plans", desc: "Customized dietary programs" },
-  { icon: Stethoscope, title: "Daily Checkups", desc: "Regular health assessments" },
-  { icon: Dumbbell, title: "Fitness Programs", desc: "Tailored exercise routines" },
-  { icon: Smile, title: "Dental Care", desc: "Professional dental services" },
-  { icon: User, title: "Personal Care", desc: "Assistance with daily living" },
+  { icon: Heart, title: "24/7 Nursing Support", desc: "Day & night supervision from licensed professionals" },
+  { icon: Pill, title: "Medication Monitoring", desc: "Professional prescription and medication management" },
+  { icon: User, title: "Personal Assistance", desc: "Help with mobility, meals, and daily routines" },
+  { icon: Stethoscope, title: "Medical Liaison", desc: "Coordination with healthcare providers" },
+  { icon: ActivitySquare, title: "Wellness Support", desc: "Reassurance, supervision, and wellbeing focus" },
+  { icon: Brain, title: "Emergency Response", desc: "Immediate medical liaison and crisis support" },
 ]
 
 export default function CareServicesPage() {
@@ -54,44 +40,127 @@ export default function CareServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* CHANGE: Updated intro paragraph with comprehensive care description */}
       <section className="max-w-6xl mx-auto px-3 sm:px-4 md:px-8 py-12 sm:py-16 md:py-24">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#226D68] mb-8 sm:mb-12 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-          Comprehensive Care Solutions
+          Professional Care Services
         </h2>
 
-        <div className="mb-12 p-6 bg-[#226D68]/5 rounded-lg border-l-4 border-[#226D68] animate-in fade-in slide-in-from-left-4 duration-700">
+        {/* Intro Section */}
+        <div className="mb-12 sm:mb-16 p-6 sm:p-8 bg-[#226D68]/5 rounded-lg border-l-4 border-[#226D68] animate-in fade-in slide-in-from-left-4 duration-700">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-4">Care at the Heart of Everything We Do</h3>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4">
+            At Quest & Horizon, care is at the heart of everything we do. We coordinate professional, discreet, and
+            compassionate care services to ensure our clients feel safe, supported, and respected throughout their stay
+            in Morocco.
+          </p>
           <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-            Our care services provide continuous daily support with 24/7 professional care available through day and
-            night rotation schedules. Licensed healthcare professionals are always on hand to ensure your wellbeing and
-            peace of mind throughout your stay.
+            Our care services are delivered in partnership with licensed and experienced healthcare professionals, and
+            are tailored to each client's individual needs.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          {services.map((service, idx) => {
-            const Icon = service.icon
-            return (
-              <div
-                key={idx}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className="animate-in fade-in slide-in-from-bottom-4 duration-700 p-4 sm:p-6 rounded-lg border-2 border-transparent hover:border-[#226D68] bg-[#F0FFF4] transition-all group cursor-pointer"
-                style={{ animationDelay: `${idx * 50}ms` }}
-              >
-                <div className="mb-3 sm:mb-4 inline-block p-2 sm:p-3 bg-[#226D68] text-white rounded-lg group-hover:scale-110 transition-transform">
-                  <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-                </div>
-                <h3 className="font-bold text-[#226D68] mb-1 sm:mb-2 text-base sm:text-lg">{service.title}</h3>
-                <p className="text-[#6B7280] text-xs sm:text-sm leading-relaxed">{service.desc}</p>
-                <div className="mt-3 sm:mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button className="text-[#226D68] font-semibold text-xs sm:text-sm flex items-center gap-2 hover:gap-3">
-                    Learn More <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
+        {/* Who Our Services Are For */}
+        <div className="mb-12 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-6">Who Our Care Services Are For</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            {[
+              "Elderly travellers",
+              "Individuals with physical disabilities",
+              "Clients with learning disabilities",
+              "People recovering from illness or surgery",
+              "Travellers who require reassurance, supervision, or daily assistance",
+            ].map((item, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-4 bg-[#F0BE86]/10 rounded-lg">
+                <ChevronRight className="w-5 h-5 text-[#226D68] flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700 text-sm sm:text-base">{item}</span>
               </div>
-            )
-          })}
+            ))}
+          </div>
+        </div>
+
+        {/* What We Provide */}
+        <div className="mb-12 sm:mb-16">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-8">What We Provide</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+            {services.map((service, idx) => {
+              const Icon = service.icon
+              return (
+                <div
+                  key={idx}
+                  onMouseEnter={() => setHoveredIndex(idx)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  className="animate-in fade-in slide-in-from-bottom-4 duration-700 p-4 sm:p-6 rounded-lg border-2 border-transparent hover:border-[#226D68] bg-[#F0FFF4] transition-all group cursor-pointer"
+                  style={{ animationDelay: `${idx * 50}ms` }}
+                >
+                  <div className="mb-3 sm:mb-4 inline-block p-2 sm:p-3 bg-[#226D68] text-white rounded-lg group-hover:scale-110 transition-transform">
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </div>
+                  <h4 className="font-bold text-[#226D68] mb-1 sm:mb-2 text-base sm:text-lg">{service.title}</h4>
+                  <p className="text-[#6B7280] text-xs sm:text-sm leading-relaxed">{service.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Professional & Safe Care */}
+        <div className="mb-12 sm:mb-16 p-6 sm:p-8 bg-[#F0BE86]/10 rounded-lg border-l-4 border-[#F0BE86] animate-in fade-in slide-in-from-left-4 duration-700">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-4 flex items-center gap-3">
+            <Shield className="w-6 h-6" />
+            Professional & Safe Care
+          </h3>
+          <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
+            <li className="flex items-start gap-3">
+              <span className="text-[#226D68] font-bold mt-1">•</span>
+              <span>All care services are delivered by licensed third-party nurses and care professionals</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-[#226D68] font-bold mt-1">•</span>
+              <span>Quest & Horizon does not provide medical treatment directly</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-[#226D68] font-bold mt-1">•</span>
+              <span>Care plans are arranged following an initial needs assessment</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-[#226D68] font-bold mt-1">•</span>
+              <span>Services comply with local regulations and professional standards</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Tailored Care Plans */}
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 p-6 sm:p-8 bg-[#226D68]/5 rounded-lg border-l-4 border-[#226D68]">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-4 flex items-center gap-3">
+            <Briefcase className="w-6 h-6" />
+            Tailored Care Plans
+          </h3>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4">
+            Every client is different. Care services are fully customised based on:
+          </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            {["Level of autonomy", "Health and mobility needs", "Length of stay", "Personal preferences"].map(
+              (item, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-gray-700 text-sm sm:text-base">
+                  <span className="text-[#F0BE86] font-bold">✓</span> {item}
+                </li>
+              ),
+            )}
+          </ul>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-semibold text-[#226D68]">
+            This ensures dignity, comfort, and peace of mind for both clients and their families.
+          </p>
+        </div>
+
+        {/* Commitment Section */}
+        <div className="mt-12 sm:mt-16 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#226D68] mb-4">Our Commitment</h3>
+          <p className="text-gray-700 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            We believe travel should remain accessible, enjoyable, and stress-free — even for those who need extra
+            support. Our role is to coordinate care seamlessly, allowing clients to focus on rest, wellbeing, and
+            meaningful experiences.
+          </p>
         </div>
       </section>
 
