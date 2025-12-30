@@ -83,17 +83,20 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-600">
               <li>
                 <a
-                  href="/terms-and-conditions.pdf"
-                  download="Quest-Horizon-Terms-and-Conditions.pdf"
+                  href="/Terms and Conditions.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
                 >
                   Terms & Conditions
                 </a>
               </li>
+
               <li>
                 <a
-                  href="/privacy-policy.pdf"
-                  download="Quest-Horizon-Privacy-Policy.pdf"
+                  href="/Privacy Policy.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
                 >
                   Privacy Policy
