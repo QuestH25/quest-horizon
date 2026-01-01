@@ -38,9 +38,9 @@ export async function POST(request: NextRequest) {
             <p style="margin: 10px 0; color: #6B7280;"><strong>Reference Number:</strong> ${referenceNumber}</p>
             <p style="margin: 10px 0; color: #6B7280;"><strong>Package:</strong> ${packageName}</p>
             <p style="margin: 10px 0; color: #6B7280;"><strong>Travel Date:</strong> ${bookingDate}</p>
-            <p style="margin: 10px 0; color: #6B7280;"><strong>Total Price:</strong> £${totalAmount}</p>
+            <p style="margin: 10px 0; color: #6B7280;"><strong>Price From:</strong> £${totalAmount}</p>
             <p style="margin: 10px 0; color: #F0BE86; font-weight: bold;"><strong>Deposit Paid:</strong> £${depositAmount}</p>
-            <p style="margin: 10px 0; color: #6B7280;"><strong>Remaining Balance:</strong> £${totalAmount - depositAmount}</p>
+            <p style="margin: 10px 0; color: #6B7280;"><strong>Price To Be Confirmed :</strong> £${totalAmount - depositAmount}</p>
           </div>
 
           <div style="background: #fff5f0; border-left: 4px solid #F0BE86; padding: 20px; margin: 20px 0; border-radius: 4px;">

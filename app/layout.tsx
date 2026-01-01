@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import WhatsAppButton from "@/components/whatsapp-button"
-import LoadingScreen from "@/components/loading-screen"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
@@ -63,7 +62,6 @@ export const metadata: Metadata = {
     description: "Personalized healthcare travel in Marrakech with 24/7 support",
     creator: "@questhorizon",
   },
-    generator: 'v0.app'
 }
 
 export const viewport: Viewport = {
@@ -90,7 +88,6 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className={`font-sans antialiased`}>
-        <LoadingScreen />
         {children}
         <WhatsAppButton />
       </body>

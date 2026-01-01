@@ -10,11 +10,11 @@ const packages = [
   {
     id: "standard",
     name: "Standard",
-    price: "£2,150",
+    price: "From £4109",
     highlight: false,
     features: [
       "All-Inclusive Hotel Accommodation",
-      "24/7 Nursing Supervision",
+      "24/7 support assistance",
       "Daily Care Coordination",
       "Emergency Support",
     ],
@@ -22,7 +22,7 @@ const packages = [
   {
     id: "premium",
     name: "Premium",
-    price: "£2,225",
+    price: "From £4809",
     highlight: true,
     features: [
       "All-Inclusive Accommodation",
@@ -34,7 +34,7 @@ const packages = [
   {
     id: "deluxe",
     name: "Deluxe",
-    price: "£2,475",
+    price: "From £6279",
     highlight: false,
     features: [
        "All-Inclusive Hotel Stay",

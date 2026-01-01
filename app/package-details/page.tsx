@@ -11,7 +11,7 @@ const packageData: Record<string, any> = {
   standard: {
     id: "standard",
     title: "Enhanced / Medical Support",
-    price: 1500,
+    price: 4109,
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop",
     overview:
       "A comprehensive package designed for clients seeking enhanced support and personalised experiences during their stay.",
@@ -58,7 +58,7 @@ const packageData: Record<string, any> = {
   premium: {
     id: "premium",
     title: "Premium / VIP Experience",
-    price: 3500,
+    price: 4809,
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=600&fit=crop",
     overview:
       "Our premium package offers exclusive VIP treatment with experienced care professionals and bespoke experiences.",
@@ -115,7 +115,7 @@ const packageData: Record<string, any> = {
   deluxe: {
     id: "deluxe",
     title: "Deluxe / Royal Treatment",
-    price: 5500,
+    price: 6279,
     image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&h=600&fit=crop",
     overview:
       "The ultimate luxury experience - our deluxe package provides royal treatment with exclusive amenities and personalised care.",
