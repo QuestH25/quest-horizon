@@ -38,7 +38,7 @@ export default function Hero() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            Specialised care and personalised experiences for clients
+            Fully Accessible, Medically Supported Holidays<br />Including wheelchair-adapted accommodation, accessible tours, and professional nursing care.
           </p>
           <Link href="/care-packages">
             <button

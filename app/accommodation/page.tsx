@@ -81,7 +81,7 @@ export default function AccommodationPage() {
             Premium Accommodation Experience
           </h2>
           <p className="text-gray-600 leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
-            We work with carefully selected 4-star and 5-star hotels, including All-Inclusive options, to ensure your
+            We work with carefully selected 4-star and 5-star hotels, including accessible rooms with ramps, All-Inclusive options, to ensure your
             comfort and wellbeing throughout your stay. Our luxury accommodations feature premium furnishings, modern
             amenities, and stunning views of the Moroccan landscape.
           </p>

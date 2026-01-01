@@ -46,14 +46,15 @@ export default function AboutPage() {
               illness, and anyone who values peace of mind, dignity, and personalised care during their stay.
             </p>
             <div className="space-y-2">
-              <p className="font-semibold text-[#0B2B3E] text-sm sm:text-base">Our Mission:</p>
-              <p className="text-[#6B7280] text-sm sm:text-base">
-                To make international travel accessible, safe, and enriching for clients who need support — without
-                compromising comfort, independence, or quality of life.
-              </p>
+              
             </div>
           </div>
           <div className="animate-in fade-in slide-in-from-right duration-700 delay-200">
+            <p className="font-bold text-[#0B2B3E] text-sm sm:text-base">Our Mission:</p>
+            <p className="text-[#6B7280] text-sm sm:text-base">
+                To make international travel accessible, safe, and enriching for clients who need support — without
+                compromising comfort, independence, or quality of life.
+              </p>
             <p className="text-[#6B7280] leading-relaxed mb-4 text-sm sm:text-base">
               We coordinate supported stays that may include carefully selected accommodation options, personalised care
               and daily assistance, wellness and recovery-focused support, local experiences adapted to individual

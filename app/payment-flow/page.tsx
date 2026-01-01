@@ -15,17 +15,17 @@ const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
 const packageDetails: Record<string, any> = {
   standard: {
     name: "Enhanced / Medical Support",
-    price: 4109,
+    price: 3000,
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=500&fit=crop",
   },
   premium: {
     name: "Premium / VIP Experience",
-    price: 4809,
+    price: 4000,
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=500&fit=crop",
   },
   deluxe: {
     name: "Deluxe / Royal Treatment",
-    price: 6279,
+    price: 5500,
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=500&fit=crop",
   },
 }
