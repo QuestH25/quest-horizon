@@ -35,9 +35,11 @@ export default function AboutPage() {
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <p className="text-[#6B7280] leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
+            <p className="text-[#6B7280] leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base"><br />
               Quest & Horizon is a UK-based care and supported travel coordination service, specialising in tailor-made
-              supported holidays. We work closely with carefully selected accommodation partners and licensed care
+              supported holidays.We specialise in supported and accessible holidays, including wheelchair users and clients requiring professional nursing care.
+              Our services are designed to combine dignity, safety, and independence with luxury travel experiences,
+              We work closely with carefully selected accommodation partners and licensed care
               professionals to provide safe, comfortable, and meaningful experiences for individuals who require
               additional support while travelling.
             </p>

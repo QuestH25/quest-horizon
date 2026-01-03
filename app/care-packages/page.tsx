@@ -15,6 +15,7 @@ const packages = [
     features: [
       "All-Inclusive Hotel Accommodation",
       "Daily Care Coordination",
+      "6 nights / 7 days",
       "Emergency Support",
       "Wheelchair-accessible accommodation available",
       "Accessible tours adapted to mobility level",
@@ -28,6 +29,7 @@ const packages = [
     features: [
       "All-Inclusive Accommodation",
       "Daily Assistance & Monitoring",
+      "6 nights / 7 days",
       "Wheelchair-accessible accommodation available",
       "Accessible tours adapted to mobility level",
       "Optional 24/7 professional nursing care",
@@ -41,6 +43,7 @@ const packages = [
     features: [
        "All-Inclusive Hotel Stay",
       "Personal Assistance",
+      "6 nights / 7 days",
       "Bespoke Care & Flexibility",
       "Wheelchair-accessible accommodation available",
       "Priority 24/7 professional nursing care",

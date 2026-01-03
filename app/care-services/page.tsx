@@ -3,7 +3,19 @@
 import { useState } from "react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { Heart, Pill, ActivitySquare, Brain, Stethoscope, User, ChevronRight, Shield, Briefcase } from "lucide-react"
+import {
+  Heart,
+  Pill,
+  ActivitySquare,
+  Brain,
+  Stethoscope,
+  User,
+  ChevronRight,
+  Briefcase,
+  Armchair as Wheelchair,
+  Compass,
+  Sunrise as Nurse,
+} from "lucide-react"
 
 const services = [
   { icon: Heart, title: "24/7 Nursing Support", desc: "Day & night supervision from licensed professionals" },
@@ -14,6 +26,27 @@ const services = [
   { icon: Brain, title: "Emergency Response", desc: "Immediate medical liaison and crisis support" },
 ]
 
+const accessibilityServices = [
+  "Adapted hotel rooms",
+  "Ramps & step-free access",
+  "Wheelchair-adapted vehicles",
+  "Assistance with transfers",
+]
+
+const tourServices = [
+  "Slow-paced guided cultural tours",
+  "Wheelchair-friendly museums & gardens",
+  "Private panoramic city tours",
+  "Adapted itineraries based on mobility level",
+]
+
+const nursingServices = [
+  "24/7 nursing supervision",
+  "Medication management",
+  "Post-surgery or recovery care",
+  "Emergency coordination & medical liaison",
+]
+
 export default function CareServicesPage() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
@@ -22,7 +55,7 @@ export default function CareServicesPage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative h-48 md:h-64 lg:h-96 w-full">
+       <section className="relative h-48 md:h-64 lg:h-96 w-full">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -104,34 +137,8 @@ export default function CareServicesPage() {
           </div>
         </div>
 
-        {/* Professional & Safe Care */}
-        <div className="mb-12 sm:mb-16 p-6 sm:p-8 bg-[#F0BE86]/10 rounded-lg border-l-4 border-[#F0BE86] animate-in fade-in slide-in-from-left-4 duration-700">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-4 flex items-center gap-3">
-            <Shield className="w-6 h-6" />
-            Professional & Safe Care
-          </h3>
-          <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
-            <li className="flex items-start gap-3">
-              <span className="text-[#226D68] font-bold mt-1">•</span>
-              <span>All care services are delivered by licensed third-party nurses and care professionals</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-[#226D68] font-bold mt-1">•</span>
-              <span>Quest & Horizon does not provide medical treatment directly</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-[#226D68] font-bold mt-1">•</span>
-              <span>Care plans are arranged following an initial needs assessment</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-[#226D68] font-bold mt-1">•</span>
-              <span>Services comply with local regulations and professional standards</span>
-            </li>
-          </ul>
-        </div>
-
         {/* Tailored Care Plans */}
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 p-6 sm:p-8 bg-[#226D68]/5 rounded-lg border-l-4 border-[#226D68]">
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 p-6 sm:p-8 bg-[#F0BE86]/10 rounded-lg border-l-4 border-[#F0BE86]">
           <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-4 flex items-center gap-3">
             <Briefcase className="w-6 h-6" />
             Tailored Care Plans
@@ -151,6 +158,54 @@ export default function CareServicesPage() {
           <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-semibold text-[#226D68]">
             This ensures dignity, comfort, and peace of mind for both clients and their families.
           </p>
+        </div>
+
+        {/* Wheelchair Accessibility Section */}
+        <div className="mt-12 sm:mt-16 mb-12 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-6 flex items-center gap-3">
+            <Wheelchair className="w-6 h-6" />
+            Wheelchair Accessibility
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            {accessibilityServices.map((item, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-4 bg-[#F0BE86]/10 rounded-lg">
+                <ChevronRight className="w-5 h-5 text-[#226D68] flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700 text-sm sm:text-base">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Accessible Tours & Activities Section */}
+        <div className="mb-12 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-6 flex items-center gap-3">
+            <Compass className="w-6 h-6" />
+            Accessible Tours & Activities
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            {tourServices.map((item, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-4 bg-[#226D68]/5 rounded-lg">
+                <ChevronRight className="w-5 h-5 text-[#F0BE86] flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700 text-sm sm:text-base">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Enhanced Nursing & Medical Support Section */}
+        <div className="mb-12 sm:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700 p-6 sm:p-8 bg-gradient-to-r from-[#226D68]/5 to-[#F0BE86]/5 rounded-lg border-l-4 border-[#226D68]">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#226D68] mb-6 flex items-center gap-3">
+            <Nurse className="w-6 h-6" />
+            Nursing & Medical Support
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            {nursingServices.map((item, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-4 bg-white rounded-lg border border-[#226D68]/20">
+                <Heart className="w-5 h-5 text-[#226D68] flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700 text-sm sm:text-base">{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Commitment Section */}
