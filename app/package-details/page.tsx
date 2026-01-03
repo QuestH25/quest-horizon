@@ -11,7 +11,7 @@ const packageData: Record<string, any> = {
   standard: {
     id: "standard",
     title: "Enhanced / Medical Support",
-    price: 4109,
+    price: 3000,
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop",
     overview:
       "A comprehensive package designed for clients seeking enhanced support and personalised experiences during their stay.",
@@ -23,7 +23,7 @@ const packageData: Record<string, any> = {
       "Priority accommodation",
     ],
     included: [
-      "Luxury accommodation (5 nights)",
+      "Luxury accommodation (6 nights)",
       "Daily meals (breakfast, lunch, dinner)",
       "Airport transfers",
       "Professional care support",
@@ -58,7 +58,7 @@ const packageData: Record<string, any> = {
   premium: {
     id: "premium",
     title: "Premium / VIP Experience",
-    price: 4809,
+    price: 4000,
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=600&fit=crop",
     overview:
       "Our premium package offers exclusive VIP treatment with experienced care professionals and bespoke experiences.",
@@ -70,7 +70,7 @@ const packageData: Record<string, any> = {
       "Exclusive activities & experiences",
     ],
     included: [
-      "VIP suite accommodation (7 nights)",
+      "VIP suite accommodation (6 nights)",
       "Premium meals (breakfast, lunch, dinner + snacks)",
       "Private transportation",
       "Professional care coordination",
@@ -115,7 +115,7 @@ const packageData: Record<string, any> = {
   deluxe: {
     id: "deluxe",
     title: "Deluxe / Royal Treatment",
-    price: 6279,
+    price: 5500,
     image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&h=600&fit=crop",
     overview:
       "The ultimate luxury experience - our deluxe package provides royal treatment with exclusive amenities and personalised care.",
@@ -127,7 +127,7 @@ const packageData: Record<string, any> = {
       "Unlimited VIP services",
     ],
     included: [
-      "Royal suite accommodation (10 nights)",
+      "Royal suite accommodation (6 nights)",
       "Private chef & meals prepared daily",
       "Private transportation",
       "Dedicated care coordination team",
@@ -160,20 +160,9 @@ const packageData: Record<string, any> = {
       { day: 6, title: "Wellness Immersion", description: "Full spa day, personal yoga sessions, holistic treatments" },
       {
         day: 7,
-        title: "Adventure & Exploration",
-        description: "Hot air balloon ride, mountain lodge experience, exclusive dining",
+        title: "Royal Farewell",
+        description: "Final dinners, souvenir collection, departure preparations",
       },
-      {
-        day: 8,
-        title: "Culture & Arts",
-        description: "Private museum tours, artist meetings, exclusive gallery visits",
-      },
-      {
-        day: 9,
-        title: "Rejuvenation",
-        description: "Extended spa treatments, meditation retreats, personal wellness consultations",
-      },
-      { day: 10, title: "Royal Farewell", description: "Final dinners, souvenir collection, departure preparations" },
     ],
   },
 }

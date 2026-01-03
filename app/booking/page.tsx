@@ -35,11 +35,11 @@ export default function BookingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             <div>
               <p className="text-[#0B2B3E] font-semibold text-sm mb-1">Price</p>
-              <p className="text-[#6B7280] text-sm sm:text-base">From £2,500</p>
+              <p className="text-[#6B7280] text-sm sm:text-base">From £3000</p>
             </div>
             <div>
               <p className="text-[#0B2B3E] font-semibold text-sm mb-1">Duration</p>
-              <p className="text-[#6B7280] text-sm sm:text-base">7-14 days</p>
+              <p className="text-[#6B7280] text-sm sm:text-base">7 days</p>
             </div>
             <div>
               <p className="text-[#0B2B3E] font-semibold text-sm mb-1">Availability</p>
