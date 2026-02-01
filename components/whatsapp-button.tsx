@@ -3,18 +3,13 @@
 import { useState, useEffect } from "react"
 
 export default function WhatsAppButton() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 300)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    // Button is now visible immediately and always
   }, [])
 
-  const whatsappNumber = "+447733850564" // Updated WhatsApp number
+  const whatsappNumber = "+441617102600" // Updated WhatsApp number
   const whatsappMessage = "Hello Quest & Horizon! I have a question about your care packages."
   const whatsappURL = `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`
 
@@ -23,9 +18,7 @@ export default function WhatsAppButton() {
       href={whatsappURL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20 pointer-events-none"
-      }`}
+      className="fixed bottom-8 right-8 z-40 flex items-center justify-center w-16 h-16 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-110 hover:glow transition-all duration-300"
       title="Chat with us on WhatsApp"
       aria-label="Contact us on WhatsApp"
     >

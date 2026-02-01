@@ -111,7 +111,7 @@ export default function Bookings() {
               }`}
             >
               <img
-                src="/airplane-in-sky-white-plane.png"
+                src="/airplane-in-sky-white-plane.jpg"
                 alt="Airplane"
                 className="w-full h-full object-contain filter drop-shadow-lg animate-bounce"
               />

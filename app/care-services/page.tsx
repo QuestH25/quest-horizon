@@ -55,12 +55,12 @@ export default function CareServicesPage() {
       <Header />
 
       {/* Hero Section */}
-       <section className="relative h-48 md:h-64 lg:h-96 w-full">
+       <section className="relative h-48 md:h-64 lg:h-150 w-full">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              'url("https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=1200&h=500&fit=crop")',
+              'url("/zz.jpeg")',
           }}
         >
           <div className="absolute inset-0 bg-black/30 flex items-center justify-center">

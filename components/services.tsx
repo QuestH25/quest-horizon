@@ -50,7 +50,7 @@ export default function Services() {
     <section className="py-12 sm:py-16 md:py-24 bg-white" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center text-slate-900 mb-12 md:mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          We offer the best holiday experience
+          We Offer Best Services
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">

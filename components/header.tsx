@@ -19,11 +19,10 @@ export default function Header() {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "About us", href: "/about" },
-    { label: "Care Packages", href: "/care-packages" },
-    { label: "Accommodation", href: "/accommodation" },
+    { label: "Destinations", href: "/destinations" },
     { label: "Care Services", href: "/care-services" },
-    { label: "Contact", href: "/contact" },
+    { label: "Blog", href: "/blog" },
+    { label: "Enquire", href: "/contact" },
   ]
 
   return (

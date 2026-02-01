@@ -73,7 +73,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Support - CHANGE: Fixed PDF download links */}
+          {/* Support - CHANGE: Updated PDF links to open in new tab instead of force download */}
           <div
             className={`transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -83,7 +83,7 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-600">
               <li>
                 <a
-                  href="/Terms and Conditions.pdf"
+                  href="/legal/terms.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
@@ -91,10 +91,9 @@ export default function Footer() {
                   Terms & Conditions
                 </a>
               </li>
-
               <li>
                 <a
-                  href="/Privacy Policy.pdf"
+                  href="/legal/privacy.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
