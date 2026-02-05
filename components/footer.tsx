@@ -83,7 +83,7 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-600">
               <li>
                 <a
-                  href="/legal/terms.pdf"
+                  href="/Terms-and-Conditions.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
@@ -93,7 +93,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/legal/privacy.pdf"
+                  href="/privacy-policy.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
@@ -138,18 +138,18 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left order-2 md:order-1">
               <p className="text-xs sm:text-sm text-gray-600">
-                Copyright © 2025. All Rights Reserved. Quest & Horizon.
+                Copyright © 2026. All Rights Reserved. Quest & Horizon.
               </p>
               <p className="text-xs text-gray-500 mt-1">QUEST & HORIZON LTD | Company number 16901900</p>
               <p className="text-xs text-gray-500 mt-1">
-                Coded by{" "}
+                {" "}
                 <a
                   href="https://welvik.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#226D68] hover:text-[#F0BE86] font-medium transition-colors duration-300"
                 >
-                  WELVIK
+                  
                 </a>
               </p>
             </div>
