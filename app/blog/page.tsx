@@ -83,7 +83,7 @@ export default function Blog() {
             Travel Insights & Care Tips
           </h1>
           <p className="text-lg sm:text-xl text-white/95 max-w-3xl mx-auto text-balance">
-            Expert guidance on accessible travel, senior care, and wellness experiences
+            Expert guidance on accessible travel, senior care, and wellness experiences 
           </p>
         </div>
       </section>
