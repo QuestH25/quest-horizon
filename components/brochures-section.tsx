@@ -48,7 +48,7 @@ export default function BrochuresSection() {
   const handleDownload = (filename: string) => {
     // Create a simple download link
     const link = document.createElement('a')
-    link.href = `/brochures/${filename}`
+    link.href = `/Brochure Q&H - Copy.pdf`
     link.download = filename
     document.body.appendChild(link)
     link.click()
