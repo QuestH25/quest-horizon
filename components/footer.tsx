@@ -46,14 +46,14 @@ export default function Footer() {
                   About Us
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   href="/care-packages"
                   className="hover:text-[#226D68] transition-all duration-300 hover:translate-x-1 inline-block"
                 >
                   Packages
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link
                   href="/care-services"
