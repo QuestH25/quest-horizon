@@ -30,7 +30,7 @@ export default function Hero() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            Luxury Care Travel Made Simple
+            Luxury care travel made simple
           </h1>
           <p
             className={`text-sm sm:text-base md:text-lg lg:text-xl text-white/95 max-w-3xl mb-2 sm:mb-3 text-balance transition-all duration-1000 delay-200 ${
@@ -56,7 +56,7 @@ export default function Hero() {
               </button>
             </Link>
             <a 
-              href="/brochures/quest-horizon-brochure.pdf" 
+              href="/Brochure Q&H - Copy.pdf" 
               download="Quest-Horizon-Brochure.pdf"
               className="px-8 py-3 bg-[#F0BE86] hover:bg-[#e6a875] text-gray-900 font-semibold rounded-lg transition-all duration-300 text-base hover:scale-105 hover:shadow-lg inline-block cursor-pointer"
             >
