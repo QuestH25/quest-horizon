@@ -43,9 +43,11 @@ export default function ExperienceSection() {
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
           }`}>
             <div className="rounded-2xl overflow-hidden shadow-xl">
-              <div className="h-96 sm:h-96 lg:h-[500px] bg-gradient-to-br from-[#226D68]/10 via-[#F0BE86]/5 to-gray-100 flex items-center justify-center">
-                <div className="text-6xl">🌍</div>
-              </div>
+              <img
+                src="/Hassan%202.jpeg"
+                alt="Hassan II Mosque"
+                className="h-96 sm:h-96 lg:h-[500px] w-full object-cover"
+              />
             </div>
           </div>
 
