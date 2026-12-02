@@ -36,7 +36,7 @@ export default function TrustBlocks() {
     },
     {
       title: "Where We Operate",
-      description: "Europe-wide destinations including Portugal, Italy, Spain, France, Greece, and Turkey with expanding global coverage.",
+      description: "Our services are focused exclusively on Morocco, helping you plan care and accommodation with local support throughout your journey.",
       icon: "🌍"
     },
     {
